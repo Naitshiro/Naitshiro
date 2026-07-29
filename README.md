@@ -8,8 +8,8 @@ I'm a CS student, currently focusing on **systems researcher**, **binary analysi
   * Windows userland emulation engine
   * `c++`
     
-* 🤖 **`Torito Engine`**
-  * RE server worker for automated malware analysis
+* 🤖 **`Torito Sandbox`**
+  * Automated platform for malware analysis and reverse engineering
   * `c++`
 
 * ♟ **`Chess Reviewer`**
