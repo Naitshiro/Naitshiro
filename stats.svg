@@ -1,0 +1,602 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800"
+     height="430"
+     viewBox="0 0 800 430">
+
+  <title>Naitshiro — System Information</title>
+
+  <style>
+
+    /* Typography */
+
+    text {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 17px;
+      font-kerning: none;
+    }
+
+    .bull text {
+      font-size: 8px;
+      font-weight: 400;
+    }
+
+    /* Bash prompt */
+
+    .host       { fill: #424A53; font-weight: bold; }
+    .punctuation { fill: #24292F; }
+    .pwd        { fill: #656D76; font-weight: bold; }
+
+    @media (prefers-color-scheme: dark) {
+    .host        { fill: #B0B5BD; }
+    .punctuation { fill: #E6EDF3; }
+    .pwd         { fill: #737982; }
+    }
+
+    /* Light theme */
+
+    .prompt    { fill: #737982; }
+    .command   { fill: #24292F; }
+    .username  { fill: #1F2328; font-weight: bold; }
+    .label     { fill: #424A53; font-weight: bold; }
+    .value     { fill: #656D76; }
+    .separator { stroke: #AFB8C1; }
+    .cursor    { fill: #24292F; }
+    .bull      { fill: #656D76; }
+    .torito    { fill: #1F2328; font-weight: bold; }
+
+    /* Dark theme */
+
+    @media (prefers-color-scheme: dark) {
+      .prompt    { fill: #737982; }
+      .command   { fill: #D1D5DB; }
+      .username  { fill: #E6EDF3; }
+      .label     { fill: #B0B5BD; }
+      .value     { fill: #90969F; }
+      .separator { stroke: #484F58; }
+      .cursor    { fill: #C9D1D9; }
+      .bull      { fill: #858B94; }
+      .torito    { fill: #E6EDF3; font-weight: bold; }
+    }
+
+    /* Terminal initialization */
+
+    @keyframes reveal {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes blink {
+      0%, 49%   { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .typed {
+      animation: reveal 0.01s step-end backwards;
+    }
+
+    .output {
+      animation: reveal 0.3s ease 1.5s backwards;
+    }
+
+    .bottom {
+      animation: reveal 0.01s step-end 1.9s backwards;
+    }
+
+    .blinking {
+      animation: blink 1s infinite;
+    }
+
+    /* Dynamic text */
+
+    .dynamic {
+      transform-box: fill-box;
+      clip-path: inset(0 100% 0 0);
+      animation-iteration-count: infinite;
+      animation-fill-mode: backwards;
+    }
+
+    .moving {
+      animation-iteration-count: infinite;
+      animation-fill-mode: backwards;
+    }
+
+    /* Two rotating values */
+
+    @keyframes type2 {
+      0%   { clip-path: inset(0 100% 0 0); }
+      10%  { clip-path: inset(0 0% 0 0); }
+      40%  { clip-path: inset(0 0% 0 0); }
+      48%  { clip-path: inset(0 100% 0 0); }
+      100% { clip-path: inset(0 100% 0 0); }
+    }
+
+    @keyframes move2 {
+      0%   { transform: translateX(0); }
+      10%  { transform: translateX(var(--w)); }
+      40%  { transform: translateX(var(--w)); }
+      48%  { transform: translateX(0); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Three rotating values */
+
+    @keyframes type3 {
+      0%   { clip-path: inset(0 100% 0 0); }
+      9%   { clip-path: inset(0 0% 0 0); }
+      25%  { clip-path: inset(0 0% 0 0); }
+      32%  { clip-path: inset(0 100% 0 0); }
+      100% { clip-path: inset(0 100% 0 0); }
+    }
+
+    @keyframes move3 {
+      0%   { transform: translateX(0); }
+      9%   { transform: translateX(var(--w)); }
+      25%  { transform: translateX(var(--w)); }
+      32%  { transform: translateX(0); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Five rotating values */
+
+    @keyframes type5 {
+      0%   { clip-path: inset(0 100% 0 0); }
+      5%   { clip-path: inset(0 0% 0 0); }
+      15%  { clip-path: inset(0 0% 0 0); }
+      19%  { clip-path: inset(0 100% 0 0); }
+      100% { clip-path: inset(0 100% 0 0); }
+    }
+
+    @keyframes move5 {
+      0%   { transform: translateX(0); }
+      5%   { transform: translateX(var(--w)); }
+      15%  { transform: translateX(var(--w)); }
+      19%  { transform: translateX(0); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Cursor visibility */
+
+    @keyframes visible2 {
+      0%, 49.99% { visibility: visible; }
+      50%, 100%  { visibility: hidden; }
+    }
+
+    @keyframes visible3 {
+      0%, 33.32%   { visibility: visible; }
+      33.33%, 100% { visibility: hidden; }
+    }
+
+    @keyframes visible5 {
+      0%, 19.99% { visibility: visible; }
+      20%, 100%  { visibility: hidden; }
+    }
+
+    /* Shared timing configuration */
+
+    .entry .dynamic {
+      animation-name: var(--type);
+      animation-duration: var(--duration);
+      animation-delay: var(--delay);
+      animation-timing-function: steps(var(--chars), end);
+    }
+
+    .entry .moving {
+      animation-name: var(--move);
+      animation-duration: var(--duration);
+      animation-delay: var(--delay);
+      animation-timing-function: steps(var(--chars), end);
+    }
+
+    .entry .active {
+      visibility: hidden;
+      animation-name: var(--visible);
+      animation-duration: var(--duration);
+      animation-delay: var(--delay);
+      animation-iteration-count: infinite;
+      animation-timing-function: step-end;
+    }
+
+    /* Operating system */
+
+    .os {
+      --type: type2;
+      --move: move2;
+      --visible: visible2;
+      --duration: 14s;
+    }
+
+    /* Programming languages */
+
+    .language {
+      --type: type5;
+      --move: move5;
+      --visible: visible5;
+      --duration: 20s;
+    }
+
+    /* Technical interests */
+
+    .focus {
+      --type: type3;
+      --move: move3;
+      --visible: visible3;
+      --duration: 18s;
+    }
+
+    /* Research interests */
+
+    .research {
+      --type: type3;
+      --move: move3;
+      --visible: visible3;
+      --duration: 24s;
+    }
+
+    /* Tools */
+
+    .tool {
+      --type: type5;
+      --move: move5;
+      --visible: visible5;
+      --duration: 25s;
+    }
+
+    /* Accessibility */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .typed, .output, .bottom, .blinking {
+        animation: none;
+      }
+
+      .entry .dynamic {
+        animation: none;
+        display: none;
+      }
+
+      .entry.first .dynamic {
+        display: inline;
+        clip-path: none;
+      }
+
+      .entry .active {
+        display: none;
+      }
+
+    }
+
+  </style>
+
+  <!-- Initial terminal prompt -->
+
+  <text x="20" y="30"><tspan class="host">naitshiro@torito</tspan><tspan class="punctuation">:</tspan><tspan class="pwd">~</tspan><tspan class="punctuation">$</tspan>&#160;<tspan class="command"><tspan class="typed" style="animation-delay:0.30s">n</tspan><tspan class="typed" style="animation-delay:0.42s">e</tspan><tspan class="typed" style="animation-delay:0.54s">o</tspan><tspan class="typed" style="animation-delay:0.66s">f</tspan><tspan class="typed" style="animation-delay:0.78s">e</tspan><tspan class="typed" style="animation-delay:0.90s">t</tspan><tspan class="typed" style="animation-delay:1.02s">c</tspan><tspan class="typed" style="animation-delay:1.14s">h</tspan></tspan></text>
+
+  <!-- Neofetch output -->
+
+  <g class="output">
+
+    <!-- Torito ASCII artwork -->
+
+    <g class="bull"
+       xml:space="preserve"
+       transform="translate(10 75) scale(0.78 1)">
+      <text x="0" y="10">                                                .sS$$$Ss..</text>
+      <text x="0" y="21">                                            .s$$$$$$$$$$$$$$sss.</text>
+      <text x="0" y="32">                                        .ss$$$$$$$$$$$$$$$$$$$$$$$ss.</text>
+      <text x="0" y="43">                                    ..s$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$b.</text>
+      <text x="0" y="54">                                 .s$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$bb</text>
+      <text x="0" y="65">              .sss.          .s$$$$$$$$$$$$$$$$$$$$$$$$$$$$$'$$$$$$$$$$$$$s          .</text>
+      <text x="0" y="76">         '"ss"' dd$      .ss$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$' $$$$$$$$$$$$$$$b         $..</text>
+      <text x="0" y="87">              .d''   ..s$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$'   $$$$$$$$$$$$$$$$$bb       $$$.</text>
+      <text x="0" y="98">             d$...sS$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$'    $$$$$$$$$$$$$$$$$$$b      $$$$.</text>
+      <text x="0" y="109">             '$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$'     """""""""#$$$$$$$$$$b     $$$$$</text>
+      <text x="0" y="120">                dd$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$s.              $$$$$$$$$$$$$$$$$$$$$b</text>
+      <text x="0" y="131">               d$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$sssssssssssss$$$$$$$$$$$$$$$$$$$$$'</text>
+      <text x="0" y="142">              d$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$</text>
+      <text x="0" y="153">             d$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ '$$$$$$$$$$$$$</text>
+      <text x="0" y="164">           dd$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$  $$$$$.  ''$$$$$$$$''</text>
+      <text x="0" y="175">          d$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$'  '$$$$$ss$$$$$$$$$b</text>
+      <text x="0" y="186">         d$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$    '"##$$$$$$$$$$$$$bb</text>
+      <text x="0" y="197">        d$$$$$$$$$$$$$$$$$$$###########$$$$$$$$$$$$$$$$$$$"'          $$$$$$$$$$'$$b</text>
+      <text x="0" y="208">      dd$$$$$$$$$$$$$""'  #######"'     '"""#$$$$$$$$$$'             d$$$$$$$$$$ $$#$s</text>
+      <text x="0" y="219">     d$$$$$$$$$$$$"'      #####''            $$$$$$$$                '$$$$$$$$$' ''###ss</text>
+      <text x="0" y="230">    d$$$$$$"""'             #####.           '$$$$$''                  ''"""""'     '####s</text>
+      <text x="0" y="241">   d$$$$$'                   '####s.          $$$$$                                   ''###ss</text>
+      <text x="0" y="252"> dd$$$''                       ''###ss.       $$$$$                                      '###b</text>
+      <text x="0" y="263"> $$$$$                            '#####s..   $$$$$ss                                     ####b</text>
+      <text x="0" y="274"> $$$$$$$s                           ########s   $$$$$$s                                   ######ss</text>
+    </g>
+
+    <!-- Neofetch header -->
+
+    <text x="410" y="75" class="username">naitshiro@torito</text>
+
+    <path d="M410 95 H765"
+          class="separator"
+          stroke-width="1"/>
+
+    <!-- Operating system -->
+
+    <text x="410" y="128" class="label">OS</text>
+
+    <g transform="translate(550 128)" class="os value">
+
+      <g class="entry first"
+         style="--delay:1.5s; --chars:7; --w:70px">
+        <text class="dynamic" textLength="70"
+              lengthAdjust="spacingAndGlyphs">Windows</text>
+        <g class="active">
+          <g class="moving">
+            <text class="cursor blinking">_</text>
+          </g>
+        </g>
+      </g>
+
+      <g class="entry"
+         style="--delay:8.5s; --chars:5; --w:50px">
+        <text class="dynamic" textLength="50"
+              lengthAdjust="spacingAndGlyphs">Linux</text>
+        <g class="active">
+          <g class="moving">
+            <text class="cursor blinking">_</text>
+          </g>
+        </g>
+      </g>
+
+    </g>
+
+    <!-- Location -->
+
+    <text x="410" y="159" class="label">Location</text>
+    <text x="550" y="159" class="value">Italy</text>
+
+    <!-- Programming languages -->
+
+    <text x="410" y="190" class="label">Languages</text>
+
+    <g transform="translate(550 190)" class="language value">
+
+      <g class="entry first"
+         style="--delay:1.7s; --chars:3; --w:30px">
+        <text class="dynamic" textLength="30"
+              lengthAdjust="spacingAndGlyphs">C++</text>
+        <g class="active">
+          <g class="moving">
+            <text class="cursor blinking">_</text>
+          </g>
+        </g>
+      </g>
+
+      <g class="entry"
+         style="--delay:5.7s; --chars:1; --w:10px">
+        <text class="dynamic" textLength="10"
+              lengthAdjust="spacingAndGlyphs">C</text>
+        <g class="active">
+          <g class="moving">
+            <text class="cursor blinking">_</text>
+          </g>
+        </g>
+      </g>
+
+      <g class="entry"
+         style="--delay:9.7s; --chars:12; --w:120px">
+        <text class="dynamic" textLength="120"
+              lengthAdjust="spacingAndGlyphs">x86 Assembly</text>
+        <g class="active">
+          <g class="moving">
+            <text class="cursor blinking">_</text>
+          </g>
+        </g>
+      </g>
+
+      <g class="entry"
+         style="--delay:13.7s; --chars:4; --w:40px">
+        <text class="dynamic" textLength="40"
+              lengthAdjust="spacingAndGlyphs">Rust</text>
+        <g class="active">
+          <g class="moving">
+            <text class="cursor blinking">_</text>
+          </g>
+        </g>
+      </g>
+
+      <g class="entry"
+         style="--delay:17.7s; --chars:3; --w:30px">
+        <text class="dynamic" textLength="30"
+              lengthAdjust="spacingAndGlyphs">Lua</text>
+        <g class="active">
+          <g class="moving">
+            <text class="cursor blinking">_</text>
+          </g>
+        </g>
+      </g>
+
+    </g>
+
+    <!-- Focus -->
+
+    <text x="410" y="221" class="label">Focus</text>
+
+    <g transform="translate(550 221)" class="focus value">
+
+      <g class="entry first"
+         style="--delay:1.9s; --chars:19; --w:190px">
+        <text class="dynamic" textLength="190"
+              lengthAdjust="spacingAndGlyphs">Reverse Engineering</text>
+        <g class="active">
+          <g class="moving">
+            <text class="cursor blinking">_</text>
+          </g>
+        </g>
+      </g>
+
+      <g class="entry"
+         style="--delay:7.9s; --chars:19; --w:190px">
+        <text class="dynamic" textLength="190"
+              lengthAdjust="spacingAndGlyphs">Systems Programming</text>
+        <g class="active">
+          <g class="moving">
+            <text class="cursor blinking">_</text>
+          </g>
+        </g>
+      </g>
+
+      <g class="entry"
+         style="--delay:13.9s; --chars:15; --w:150px">
+        <text class="dynamic" textLength="150"
+              lengthAdjust="spacingAndGlyphs">Binary Analysis</text>
+        <g class="active">
+          <g class="moving">
+            <text class="cursor blinking">_</text>
+          </g>
+        </g>
+      </g>
+
+    </g>
+
+    <!-- Research -->
+
+    <text x="410" y="252" class="label">Research</text>
+
+    <g transform="translate(550 252)" class="research value">
+
+      <g class="entry first"
+         style="--delay:2.1s; --chars:16; --w:160px">
+        <text class="dynamic" textLength="160"
+              lengthAdjust="spacingAndGlyphs">Malware Analysis</text>
+        <g class="active">
+          <g class="moving">
+            <text class="cursor blinking">_</text>
+          </g>
+        </g>
+      </g>
+
+      <g class="entry"
+         style="--delay:10.1s; --chars:17; --w:170px">
+        <text class="dynamic" textLength="170"
+              lengthAdjust="spacingAndGlyphs">Windows Internals</text>
+        <g class="active">
+          <g class="moving">
+            <text class="cursor blinking">_</text>
+          </g>
+        </g>
+      </g>
+
+      <g class="entry"
+         style="--delay:18.1s; --chars:13; --w:130px">
+        <text class="dynamic" textLength="130"
+              lengthAdjust="spacingAndGlyphs">CPU Emulation</text>
+        <g class="active">
+          <g class="moving">
+            <text class="cursor blinking">_</text>
+          </g>
+        </g>
+      </g>
+
+    </g>
+
+    <!-- Tools -->
+
+    <text x="410" y="283" class="label">Tools</text>
+
+    <g transform="translate(550 283)" class="tool value">
+
+      <g class="entry first"
+         style="--delay:2.3s; --chars:3; --w:30px">
+        <text class="dynamic" textLength="30"
+              lengthAdjust="spacingAndGlyphs">IDA</text>
+        <g class="active">
+          <g class="moving">
+            <text class="cursor blinking">_</text>
+          </g>
+        </g>
+      </g>
+
+      <g class="entry"
+         style="--delay:7.3s; --chars:6; --w:60px">
+        <text class="dynamic" textLength="60"
+              lengthAdjust="spacingAndGlyphs">Ghidra</text>
+        <g class="active">
+          <g class="moving">
+            <text class="cursor blinking">_</text>
+          </g>
+        </g>
+      </g>
+
+      <g class="entry"
+         style="--delay:12.3s; --chars:6; --w:60px">
+        <text class="dynamic" textLength="60"
+              lengthAdjust="spacingAndGlyphs">x64dbg</text>
+        <g class="active">
+          <g class="moving">
+            <text class="cursor blinking">_</text>
+          </g>
+        </g>
+      </g>
+
+      <g class="entry"
+         style="--delay:17.3s; --chars:6; --w:60px">
+        <text class="dynamic" textLength="60"
+              lengthAdjust="spacingAndGlyphs">WinDbg</text>
+        <g class="active">
+          <g class="moving">
+            <text class="cursor blinking">_</text>
+          </g>
+        </g>
+      </g>
+
+      <g class="entry"
+         style="--delay:22.3s; --chars:6; --w:60px">
+        <text class="dynamic torito" textLength="60"
+              lengthAdjust="spacingAndGlyphs">Torito</text>
+        <g class="active">
+          <g class="moving">
+            <text class="cursor blinking">_</text>
+          </g>
+        </g>
+      </g>
+
+    </g>
+
+    <!-- Affiliations -->
+
+    <text x="410" y="314" class="label">Affiliations</text>
+    <text x="550" y="314" class="value">Torito Agency</text>
+
+    <!-- Neofetch ANSI color palette -->
+
+    <g transform="translate(410 345)">
+
+    <!-- Normal colors -->
+
+    <rect x="0"   width="34" height="18" fill="#2E3436"/>
+    <rect x="34"  width="34" height="18" fill="#CC0000"/>
+    <rect x="68"  width="34" height="18" fill="#4E9A06"/>
+    <rect x="102" width="34" height="18" fill="#C4A000"/>
+    <rect x="136" width="34" height="18" fill="#3465A4"/>
+    <rect x="170" width="34" height="18" fill="#75507B"/>
+    <rect x="204" width="34" height="18" fill="#06989A"/>
+    <rect x="238" width="34" height="18" fill="#D3D7CF"/>
+
+    <!-- Bright colors -->
+
+    <rect x="0"   y="18" width="34" height="18" fill="#555753"/>
+    <rect x="34"  y="18" width="34" height="18" fill="#EF2929"/>
+    <rect x="68"  y="18" width="34" height="18" fill="#8AE234"/>
+    <rect x="102" y="18" width="34" height="18" fill="#FCE94F"/>
+    <rect x="136" y="18" width="34" height="18" fill="#729FCF"/>
+    <rect x="170" y="18" width="34" height="18" fill="#AD7FA8"/>
+    <rect x="204" y="18" width="34" height="18" fill="#34E2E2"/>
+    <rect x="238" y="18" width="34" height="18" fill="#EEEEEC"/>
+
+    </g>
+
+  </g>
+
+  <!-- Final terminal prompt -->
+
+  <g class="bottom">
+    <text x="20" y="415"><tspan class="host">naitshiro@torito</tspan><tspan class="punctuation">:</tspan><tspan class="pwd">~</tspan><tspan class="punctuation">$</tspan>&#160;<tspan class="cursor blinking">_</tspan></text>
+  </g>
+
+</svg>
