@@ -1,4 +1,4 @@
-<br><br>
+<br>
 
 <div align="center">
 <img src="./christian.svg?v=2" width="760" alt="Christian Leone">
